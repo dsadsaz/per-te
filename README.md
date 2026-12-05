@@ -60,12 +60,12 @@ licenza libera, per esempio da Pixabay Music o Free Music Archive).
 La cartella contiene solo file statici (`index.html`, `bouquet.js`, `song.mp3`),
 quindi GitHub Pages la può ospitare gratis in un repository pubblico.
 
-1. Su github.com crea un repository pubblico vuoto, per esempio `ascii-bouquet`
+1. Su github.com crea un repository pubblico vuoto, per esempio `per-te`
    (senza README, senza .gitignore).
 2. Da questa cartella:
 
    ```powershell
-   git remote add origin https://github.com/TUO-UTENTE/ascii-bouquet.git
+   git remote add origin https://github.com/TUO-UTENTE/per-te.git
    git push -u origin main
    ```
 
@@ -73,4 +73,4 @@ quindi GitHub Pages la può ospitare gratis in un repository pubblico.
 3. Nel repository: **Settings → Pages → Build and deployment**, Source
    "Deploy from a branch", branch `main`, cartella `/ (root)`, **Save**.
 4. Dopo un minuto o due la pagina è online su
-   `https://TUO-UTENTE.github.io/ascii-bouquet/`.
+   `https://TUO-UTENTE.github.io/per-te/`.
