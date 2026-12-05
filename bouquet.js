@@ -654,6 +654,7 @@ function frame(now) {
 // together. Later gestures restart both from the beginning.
 const song = document.getElementById('song');
 const hint = document.getElementById('hint');
+const startButton = document.getElementById('start');   // transparent, covers the screen
 let started = false;
 
 function start() {
@@ -662,25 +663,23 @@ function start() {
     song.load();                       // rewind: load() works even where seeking does not
   } else {
     started = true;
-    caption.classList.remove('waiting');
-    hint.textContent = 'clic o spazio: ricomincia';
+    startButton.classList.add('started');
+    hint.textContent = 'tocca o spazio: ricomincia';
     requestAnimationFrame(frame);
   }
   song.play().catch(() => {});         // a missing song.mp3 just means silence
 }
 
-addEventListener('click', start);
+// detail === 0 means the click came from the keyboard: keydown below handles that
+startButton.addEventListener('click', (e) => { if (e.detail !== 0) start(); });
 addEventListener('keydown', (e) => {
   if (e.code === 'Space' || e.code === 'Enter' || e.key === 'r') { e.preventDefault(); start(); }
 });
 addEventListener('resize', fit);
 fit();
 if (frozen !== null) {
+  startButton.hidden = true;
   requestAnimationFrame(frame);        // test mode: draw the still frame, no music
-} else {
-  caption.textContent = 'tocca per aprire';
-  caption.classList.add('waiting');
-  hint.textContent = '';
 }
 }
 
