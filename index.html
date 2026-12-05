@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASCII bouquet</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0b0a10; }
+    body {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden;
+      font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", Menlo, monospace;
+    }
+    pre { margin: 0; font-family: inherit; white-space: pre; cursor: pointer; }
+    #caption { color: #f3a6c0; letter-spacing: 0.12em; min-height: 1.4em; white-space: pre; }
+    #hint { position: fixed; bottom: 8px; right: 12px; color: #4a4655; font-size: 12px; }
+    body { cursor: pointer; }
+    #caption.waiting { font-size: 22px !important; animation: pulse 2.2s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+  </style>
+</head>
+<body>
+  <pre id="art"></pre>
+  <div id="caption"></div>
+  <div id="hint"></div>
+  <!-- The song starts together with the bouquet on the first click or tap -->
+  <audio id="song" src="song.mp3" loop preload="auto"></audio>
+  <script src="bouquet.js"></script>
+</body>
+</html>
